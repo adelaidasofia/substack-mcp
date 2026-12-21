@@ -1,4 +1,4 @@
-fastmcp>=4.2.7
+fastmcp>=4.2.9
 httpx>=0.29.0
 Pillow>=13.0.0
 # SSRF hardening for outbound Substack API fetch (MYC-101).
