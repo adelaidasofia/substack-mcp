@@ -20,7 +20,7 @@
       "environmentVariables": [
         {
           "name": "SUBSTACK_SID_COOKIE",
-          "description": "Auth cookie extracted via browser dev tools",
+          "description": "Browser session. Substack's rules don't allow this way of connecting, see the README",
           "isRequired": true,
           "isSecret": true
         }

@@ -95,7 +95,7 @@ async def _get(url: str, pub: dict, params: dict | None = None) -> dict | list:
     async with httpx.AsyncClient(follow_redirects=False) as client:
         r = await client.get(url, headers=_headers(pub), params=params, timeout=20)
         if r.status_code in (401, 403):
-            return {"error": "Auth failed. Cookie may be expired. Re-extract from Chrome DevTools."}
+            return {"error": "Auth failed. Cookie may be expired."}
         if r.status_code >= 400:
             try:
                 err_body = r.json()
@@ -115,7 +115,7 @@ async def _post(url: str, pub: dict, body: dict | None = None) -> dict | list:
     async with httpx.AsyncClient(follow_redirects=False) as client:
         r = await client.post(url, headers=_headers(pub), json=body or {}, timeout=30)
         if r.status_code in (401, 403):
-            return {"error": "Auth failed. Cookie may be expired. Re-extract from Chrome DevTools."}
+            return {"error": "Auth failed. Cookie may be expired."}
         if r.status_code >= 400:
             # Return the error body so callers can surface what Substack said.
             try:
@@ -136,7 +136,7 @@ async def _put(url: str, pub: dict, body: dict | None = None) -> dict | list:
     async with httpx.AsyncClient(follow_redirects=False) as client:
         r = await client.put(url, headers=_headers(pub), json=body or {}, timeout=30)
         if r.status_code in (401, 403):
-            return {"error": "Auth failed. Cookie may be expired. Re-extract from Chrome DevTools."}
+            return {"error": "Auth failed. Cookie may be expired."}
         if r.status_code >= 400:
             try:
                 err_body = r.json()

@@ -48,8 +48,8 @@
   "user_config": {
     "substack_sid_cookie": {
       "type": "string",
-      "title": "Substack session cookie",
-      "description": "Auth cookie extracted via browser dev tools",
+      "title": "Browser session (not allowed by Substack)",
+      "description": "Substack's rules don't allow this way of connecting, see the README",
       "required": true,
       "sensitive": true
     }

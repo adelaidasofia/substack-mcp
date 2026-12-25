@@ -15,6 +15,17 @@
 
 <!-- mycelium-badges:end -->
 
+> **Read this first: Substack's rules don't allow this way of connecting.**
+>
+> This tool signs in with your own browser session and uses addresses Substack doesn't offer to apps. [Substack's terms](https://substack.com/tos) (6 October 2026) don't allow automated reading of its pages or data, and say a breach can end your account at once. We don't recommend using it, and we've taken out the steps for copying your session.
+>
+> What you can do instead:
+> - **Publish:** copy your text and paste it into Substack's editor.
+> - **See your numbers:** use Substack's dashboard, or [Substack's own connection for AI apps](https://support.substack.com/hc/en-us/articles/50834026608916) if your publication can use it.
+> - **List your posts:** use your publication's feed, `https://<name>.substack.com/feed`.
+>
+> _En español: las reglas de Substack no permiten esta forma de conectarse, y Substack puede cerrar tu cuenta por eso. No recomendamos usarla. Para publicar, copia tu texto y pégalo en Substack._
+
 FastMCP server for Substack: publish Notes and posts, pull analytics, manage drafts, bridge Obsidian vault drafts to Substack, and generate visual cards with pluggable image generators.
 
 ## Quick reference
@@ -102,24 +113,14 @@ cp config.example.json config.json
 |---|---|
 | `publications[].name` | Internal name used in tool calls |
 | `publications[].subdomain` | Your Substack subdomain (e.g. `yourname`) |
-| `publications[].cookie` | Session cookie (see below) |
+| `publications[].cookie` | Your browser session. Substack's rules don't allow it, see the note at the top |
 | `default_publication` | Which publication to use when `publication` arg is omitted |
 | `vault_drafts_path` | Path to your vault drafts markdown file |
 | `image_generator.default` | Active image adapter: `pillow_local` or `canva` |
 
-## Session cookie setup
+## Signing in
 
-Substack does not have a public API with OAuth. Auth uses your browser session cookie.
-
-1. Open Chrome and log in to Substack.
-2. Open DevTools (F12) and go to the Application tab.
-3. Under Cookies, find `substack.com`.
-4. Copy the value of `substack.sid`.
-5. Paste it into `config.json` under the matching publication's `cookie` field.
-
-The raw value works; the server accepts both `abc123` and `substack.sid=abc123`.
-
-Session cookies expire. If tools return `{"error": "Auth failed"}`, re-extract the cookie.
+Substack has no public API for publishing. This tool used your browser session instead, which Substack's rules don't allow, so we no longer explain how to copy it. See the note at the top for what to do instead.
 
 ## Register in Claude Code
 
@@ -213,8 +214,7 @@ python3 visual_helper.py rotate-figure --pillar P1
 
 ## Known gotchas
 
-1. **Cookie expiry.** `substack.sid` cookies expire after a few weeks. Re-extract from
-   Chrome DevTools when `test_connection` returns auth errors.
+1. **`Auth failed`.** The copied session ended. Please don't copy a new one, see the note at the top.
 
 2. **`draft_bylines` is required but undocumented.** `create_draft` will 400 without it.
    The server fetches your `user_id` from `/user/profile/self` automatically and injects
