@@ -95,7 +95,7 @@ async def _get(url: str, pub: dict, params: dict | None = None) -> dict | list:
     async with httpx.AsyncClient(follow_redirects=False) as client:
         r = await client.get(url, headers=_headers(pub), params=params, timeout=20)
         if r.status_code in (401, 403):
-            return {"error": "Auth failed. Cookie may be expired."}
+            return {"error": "Auth failed."}
         if r.status_code >= 400:
             try:
                 err_body = r.json()
@@ -115,7 +115,7 @@ async def _post(url: str, pub: dict, body: dict | None = None) -> dict | list:
     async with httpx.AsyncClient(follow_redirects=False) as client:
         r = await client.post(url, headers=_headers(pub), json=body or {}, timeout=30)
         if r.status_code in (401, 403):
-            return {"error": "Auth failed. Cookie may be expired."}
+            return {"error": "Auth failed."}
         if r.status_code >= 400:
             # Return the error body so callers can surface what Substack said.
             try:
@@ -136,7 +136,7 @@ async def _put(url: str, pub: dict, body: dict | None = None) -> dict | list:
     async with httpx.AsyncClient(follow_redirects=False) as client:
         r = await client.put(url, headers=_headers(pub), json=body or {}, timeout=30)
         if r.status_code in (401, 403):
-            return {"error": "Auth failed. Cookie may be expired."}
+            return {"error": "Auth failed."}
         if r.status_code >= 400:
             try:
                 err_body = r.json()
@@ -156,7 +156,7 @@ async def _delete(url: str, pub: dict) -> dict:
     async with httpx.AsyncClient(follow_redirects=False) as client:
         r = await client.delete(url, headers=_headers(pub), timeout=20)
         if r.status_code in (401, 403):
-            return {"error": "Auth failed. Cookie may be expired."}
+            return {"error": "Auth failed."}
         r.raise_for_status()
         return {"status": "deleted"}
 
@@ -172,7 +172,7 @@ async def _post_form(url: str, pub: dict, data: dict) -> dict:
     async with httpx.AsyncClient(follow_redirects=False) as client:
         r = await client.post(url, headers=headers, data=data, timeout=60)
         if r.status_code in (401, 403):
-            return {"error": "Auth failed. Cookie may be expired."}
+            return {"error": "Auth failed."}
         r.raise_for_status()
         return r.json()
 
@@ -657,7 +657,7 @@ async def create_draft(
         return profile
     user_id = profile.get("id") if isinstance(profile, dict) else None
     if not user_id:
-        return {"error": "Could not fetch user_id for draft_bylines. Check your session cookie."}
+        return {"error": "Could not fetch user_id for draft_bylines."}
 
     payload = {
         "draft_title": title,

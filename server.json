@@ -16,15 +16,7 @@
       "transport": {
         "type": "stdio"
       },
-      "fileSha256": "698bd02c01e8ac3baa4da2635f5ad57d720f51c66c067d73d010d155a091562c",
-      "environmentVariables": [
-        {
-          "name": "SUBSTACK_SID_COOKIE",
-          "description": "Browser session. Substack's rules don't allow this way of connecting, see the README",
-          "isRequired": true,
-          "isSecret": true
-        }
-      ]
+      "fileSha256": "0f95e57c09313a2f0a8311c8eef9e5aef2420842e9b10a733794211274ab6b0a"
     }
   ]
 }

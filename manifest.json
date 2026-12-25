@@ -30,10 +30,7 @@
       "command": "python3",
       "args": [
         "${__dirname}/server.py"
-      ],
-      "env": {
-        "SUBSTACK_SID_COOKIE": "${user_config.substack_sid_cookie}"
-      }
+      ]
     }
   },
   "tools_generated": true,
@@ -44,14 +41,5 @@
       "win32",
       "linux"
     ]
-  },
-  "user_config": {
-    "substack_sid_cookie": {
-      "type": "string",
-      "title": "Browser session (not allowed by Substack)",
-      "description": "Substack's rules don't allow this way of connecting, see the README",
-      "required": true,
-      "sensitive": true
-    }
   }
 }

@@ -113,14 +113,14 @@ cp config.example.json config.json
 |---|---|
 | `publications[].name` | Internal name used in tool calls |
 | `publications[].subdomain` | Your Substack subdomain (e.g. `yourname`) |
-| `publications[].cookie` | Your browser session. Substack's rules don't allow it, see the note at the top |
+| `publications[].cookie` | Leave it empty. See the note at the top |
 | `default_publication` | Which publication to use when `publication` arg is omitted |
 | `vault_drafts_path` | Path to your vault drafts markdown file |
 | `image_generator.default` | Active image adapter: `pillow_local` or `canva` |
 
 ## Signing in
 
-Substack has no public API for publishing. This tool used your browser session instead, which Substack's rules don't allow, so we no longer explain how to copy it. See the note at the top for what to do instead.
+We don't know of a public Substack API for publishing. This tool worked through your browser session, and Substack's rules don't allow automated reading of its pages or data, so we no longer explain how to set it up. See the note at the top for what to do instead.
 
 ## Register in Claude Code
 
@@ -214,7 +214,7 @@ python3 visual_helper.py rotate-figure --pillar P1
 
 ## Known gotchas
 
-1. **`Auth failed`.** The copied session ended. Please don't copy a new one, see the note at the top.
+1. **`Auth failed`.** The copied session has probably ended. Please don't copy a new one, see the note at the top.
 
 2. **`draft_bylines` is required but undocumented.** `create_draft` will 400 without it.
    The server fetches your `user_id` from `/user/profile/self` automatically and injects
