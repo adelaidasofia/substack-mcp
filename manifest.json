@@ -30,10 +30,7 @@
       "command": "python3",
       "args": [
         "${__dirname}/server.py"
-      ],
-      "env": {
-        "SUBSTACK_SID_COOKIE": "${user_config.substack_sid_cookie}"
-      }
+      ]
     }
   },
   "tools_generated": true,
@@ -44,14 +41,5 @@
       "win32",
       "linux"
     ]
-  },
-  "user_config": {
-    "substack_sid_cookie": {
-      "type": "string",
-      "title": "Substack session cookie",
-      "description": "Auth cookie extracted via browser dev tools",
-      "required": true,
-      "sensitive": true
-    }
   }
 }

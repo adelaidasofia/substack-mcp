@@ -3,12 +3,12 @@
     {
       "name": "main",
       "subdomain": "your-publication",
-      "cookie": "YOUR_SUBSTACK_SESSION_COOKIE_HERE"
+      "cookie": ""
     },
     {
       "name": "secondary",
       "subdomain": "your-second-publication",
-      "cookie": "YOUR_SECOND_SUBSTACK_SESSION_COOKIE_HERE"
+      "cookie": ""
     }
   ],
   "default_publication": "main",
